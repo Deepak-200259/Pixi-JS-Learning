@@ -1,0 +1,18 @@
+{
+  "bundles": [
+    {
+      "name": "ninjas",
+      "assets": [
+        { "alias": "girl_ninja", "src": "/images/ninja-girl.png" },
+        { "alias": "boy_ninja", "src": "/images/ninja-boy.png" }
+      ]
+    },
+    {
+      "name": "spartans",
+      "assets": [
+        { "alias": "girl_spartan", "src": "/images/spartan-girl.png" },
+        { "alias": "boy_spartan", "src": "/images/spartan-boy.png" }
+      ]
+    }
+  ]
+}
