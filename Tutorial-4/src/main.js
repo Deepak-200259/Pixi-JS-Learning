@@ -6,6 +6,8 @@ import {
   Assets,
   Sprite,
   Container,
+  Spritesheet,
+  AnimatedSprite,
 } from "pixi.js";
 import { initDevtools } from "@pixi/devtools";
 import gsap from "gsap";
@@ -22,182 +24,156 @@ import gsap from "gsap";
 
   initDevtools({ app: app });
 
-  app.renderer.background.alpha = 0.3; // Need to change this too when changing alpha of the canvas
+  // app.renderer.background.alpha = 0.3; // Need to change this too when changing alpha of the canvas
   app.canvas.style.position = "absolute";
 
   /**
-   * Bundles
+   * SprtieSheet Atlas creation
    */
-  // Assets.addBundle("spartans", {
-  //   girl_spartan: "/images/spartan-girl.png",
-  //   boy_spartan: "/images/spartan-boy.png",
-  // });
-  // Assets.addBundle("ninjas", {
-  //   girl_ninja: "/images/ninja-girl.png",
-  //   boy_ninja: "/images/ninja-boy.png",
-  // });
-  // let loadedAssets = null;
-  // const isNinja = window.location.href.includes("#ninja");
-  // if (isNinja) {
-  //   loadedAssets = await Assets.loadBundle("ninjas");
-  // } else {
-  //   loadedAssets = await Assets.loadBundle("spartans");
-  // }
-  // console.log(loadedAssets);
 
-  /**
-   * Manifest.json
-   */
-  await Assets.init({ manifest: "/manifest.json" });
-  let loadedAssets = null;
-  const isNinja = window.location.href.includes("#ninja");
-  if (isNinja) {
-    loadedAssets = await Assets.loadBundle("ninjas");
-  } else {
-    loadedAssets = await Assets.loadBundle("spartans");
-  }
-  console.log(loadedAssets);
+  const runSpriteAtlas = {
+    frames: {
+      run1: {
+        frame: { x: 0, y: 0, w: 71.67, h: 203.5 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, y: 0, w: 100, h: 125 },
+      },
+      run2: {
+        frame: { x: 156.5, y: 0, w: 156.5, h: 203.5 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, y: 0, w: 100, h: 125 },
+      },
+      run3: {
+        frame: { x: 156.5 * 2, y: 0, w: 156.5, h: 203.5 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, h: 0, w: 100, h: 125 },
+      },
+      run4: {
+        frame: { x: 156.5 * 3, y: 0, w: 156.5, h: 203.5 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, h: 0, w: 100, h: 125 },
+      },
+      run5: {
+        frame: { x: 156.5 * 0, y: 0, w: 156.5, h: 203.5 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, h: 0, w: 100, h: 125 },
+      },
+      run6: {
+        frame: { x: 156.5 * 1, y: 0, w: 156.5, h: 203.5 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, h: 0, w: 100, h: 125 },
+      },
+      run7: {
+        frame: { x: 156.5 * 2, y: 0, w: 156.5, h: 203.5 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, h: 0, w: 100, h: 125 },
+      },
+      run8: {
+        frame: { x: 156.5 * 3, y: 0, w: 156.5, h: 203.5 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, h: 0, w: 100, h: 125 },
+      },
+    },
+    meta: {
+      image: "/images/spritesheets/run.avif",
+      size: { w: 626, h: 407 },
+    },
+    animations: {
+      run: ["run1", "run2", "run3", "run4", "run5", "run6", "run7", "run8"],
+    },
+  };
+  const spriteAtlas = {
+    frames: {
+      walk1: {
+        frame: { x: 0, y: 0, w: 71.67, h: 157 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, y: 0, w: 100, h: 125 },
+      },
+      walk2: {
+        frame: { x: 71.67, y: 0, w: 71.67, h: 157 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, y: 0, w: 100, h: 125 },
+      },
+      walk3: {
+        frame: { x: 71.67 * 2, y: 0, w: 71.67, h: 157 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, y: 0, w: 100, h: 125 },
+      },
+      walk4: {
+        frame: { x: 71.67 * 3, y: 0, w: 71.67, h: 157 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, y: 0, w: 100, h: 125 },
+      },
+      walk5: {
+        frame: { x: 71.67 * 4, y: 0, w: 71.67, h: 157 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, y: 0, w: 100, h: 125 },
+      },
+      walk6: {
+        frame: { x: 71.67 * 5, y: 0, w: 71.67, h: 157 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, y: 0, w: 100, h: 125 },
+      },
+      walk7: {
+        frame: { x: 71.67 * 6, y: 0, w: 71.67, h: 157 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, y: 0, w: 100, h: 125 },
+      },
+      walk8: {
+        frame: { x: 71.67 * 7, y: 0, w: 71.67, h: 157 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, y: 0, w: 100, h: 125 },
+      },
+      walk9: {
+        frame: { x: 71.67 * 8, y: 0, w: 71.67, h: 157 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, y: 0, w: 100, h: 125 },
+      },
+      walk10: {
+        frame: { x: 71.67 * 9, y: 0, w: 71.67, h: 157 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, y: 0, w: 100, h: 125 },
+      },
+      walk11: {
+        frame: { x: 71.67 * 10, y: 0, w: 71.67, h: 157 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, y: 0, w: 100, h: 125 },
+      },
+      walk12: {
+        frame: { x: 71.67 * 11, y: 0, w: 71.67, h: 157 },
+        sourceSize: { w: 100, h: 125 },
+        spriteSourceSize: { x: 0, y: 0, w: 100, h: 125 },
+      },
+    },
+    meta: {
+      image: "/images/spritesheets/walk-2.png",
+      size: { w: 860, h: 157 },
+    },
+    animations: {
+      walk: [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "walk5",
+        "walk6",
+        "walk7",
+        "walk8",
+        "walk9",
+        "walk10",
+        "walk11",
+        "walk12",
+      ],
+    },
+  };
+  console.log(spriteAtlas);
 
-  /**
-   * Container
-   */
-  const mainContainer = new Container();
-  mainContainer.label = "Warriors Container";
-  app.stage.addChild(mainContainer);
-
-  const heroCardsContainer = new Container();
-  heroCardsContainer.label = "Hero Cards";
-
-  const boyCard = new Container();
-  boyCard.label = "Spartan Boy Container";
-
-  const girlCard = new Container();
-  girlCard.label = "Spartan Girl Container";
-
-  const girlTexture = isNinja
-    ? loadedAssets.girl_ninja
-    : loadedAssets.girl_spartan;
-  const boyTexture = isNinja
-    ? loadedAssets.boy_ninja
-    : loadedAssets.boy_spartan;
-  const federoFont = await Assets.load("fonts/Federo/Federo-Regular.ttf");
-  const girlSprite = new Sprite(girlTexture);
-  const boySprite = new Sprite(boyTexture);
-
-  girlSprite.anchor.set(0.5, 0.5);
-  boySprite.anchor.set(0.5, 0.5);
-
-  const headingTextStyle = new TextStyle({
-    fontSize: 72,
-    fill: 0xffffff,
-    fontFamily: federoFont.family,
-  });
-
-  const warriorsHeadingText = new Text({
-    text: isNinja ? "MEET THE NINJA'S" : "MEET THE SPARTAN WARRIORS",
-    style: headingTextStyle,
-  });
-
-  warriorsHeadingText.anchor.set(0.5, 0.5);
-  warriorsHeadingText.position.set(
-    app.canvas.width / 2,
-    0 + warriorsHeadingText.height / 2
-  );
-  boySprite.position.set(
-    app.canvas.width / 3,
-    0 + warriorsHeadingText.height + boySprite.height / 2
-  );
-  girlSprite.position.set(
-    (app.canvas.width * 2) / 3,
-    0 + warriorsHeadingText.height + girlSprite.height / 2
-  );
-
-  mainContainer.addChild(warriorsHeadingText);
-  mainContainer.addChild(heroCardsContainer);
-
-  boyCard.addChild(boySprite);
-  heroCardsContainer.addChild(boyCard);
-
-  girlCard.addChild(girlSprite);
-  heroCardsContainer.addChild(girlCard);
-
-  const spartanLabelTextStyle = new TextStyle({
-    fontSize: 48,
-    fill: 0xffffff,
-    fontFamily: federoFont.family,
-  });
-  const boyLabel = new Text({
-    text: isNinja ? "NINJA - MALE" : "SPARTAN - MALE",
-    style: spartanLabelTextStyle,
-  });
-  const girlLabel = new Text({
-    text: isNinja ? "NINJA - FEMALE" : "SPARTAN - FEMALE",
-    style: spartanLabelTextStyle,
-  });
-  boyLabel.anchor.set(0.5, 0.5);
-  girlLabel.anchor.set(0.5, 0.5);
-  boyLabel.position.set(
-    app.canvas.width / 3,
-    0 + boySprite.position.y + boySprite.height / 2
-  );
-  girlLabel.position.set(
-    app.canvas.width * (2 / 3),
-    0 + girlSprite.position.y + girlSprite.height / 2
-  );
-  mainContainer.position.set(
-    0,
-    app.canvas.height / 2 - mainContainer.height / 2
-  );
-  boyCard.addChild(boyLabel);
-  girlCard.addChild(girlLabel);
-  //   boyCard.pivot.x = boyCard.pivot.x + boyCard.width / 2;
-  //   boyCard.pivot.y = boyCard.pivot.y + boyCard.height / 2;
-
-  //Events
-  boyCard.eventMode = "static";
-  girlCard.eventMode = "static";
-  let spartanBoyClickable = true,
-    spartanGirlClickable = true;
-  boyCard.on("mousedown", () => {
-    if (spartanBoyClickable) {
-      spartanBoyClickable = false;
-      gsap
-        .timeline()
-        .to(boyCard.scale, {
-          duration: 0.15,
-          x: 1.05,
-          y: 1.05,
-        })
-        .to(boyCard.scale, {
-          duration: 0.15,
-          x: 1,
-          y: 1,
-        })
-        .then(() => {
-          spartanBoyClickable = true;
-        });
-    }
-  });
-  girlCard.on("mousedown", () => {
-    if (spartanGirlClickable) {
-      spartanGirlClickable = false;
-      gsap
-        .timeline()
-        .to(girlCard.scale, {
-          duration: 0.15,
-          x: 1.05,
-          y: 1.05,
-        })
-        .to(girlCard.scale, {
-          duration: 0.15,
-          x: 1,
-          y: 1,
-        })
-        .then(() => {
-          spartanGirlClickable = true;
-        });
-    }
-  });
-
+  const texture = await Assets.load(spriteAtlas.meta.image);
+  const spriteSheet = new Spritesheet(texture, spriteAtlas);
+  await spriteSheet.parse();
+  const animatedSprite = new AnimatedSprite(spriteSheet.animations.walk);
+  animatedSprite.animationSpeed = 0.2;
   document.body.appendChild(app.canvas);
+  app.stage.addChild(animatedSprite);
+  animatedSprite.play();
 })();

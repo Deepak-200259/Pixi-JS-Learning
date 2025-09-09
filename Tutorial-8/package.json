@@ -1,0 +1,24 @@
+{
+  "name": "tutorial-1",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@esotericsoftware/spine-pixi-v8": "^4.2.90",
+    "@pixi/spine-pixi": "^2.1.1",
+    "gsap": "^3.13.0",
+    "howler": "^2.2.4",
+    "lil-gui": "^0.20.0",
+    "pixi.js": "^8.10.2"
+  },
+  "devDependencies": {
+    "@pixi/devtools": "^2.0.1",
+    "vite": "^7.0.0"
+  }
+}
