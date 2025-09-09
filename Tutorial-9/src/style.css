@@ -1,0 +1,19 @@
+*,
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-y: hidden;
+}
+
+/* put this in your index.css or inside <style> tag */
+.joystick-zone {
+  position: absolute;
+  bottom: 100px; /* adjust placement */
+  left: 100px;
+  width: 150px;
+  height: 150px;
+  z-index: 9999; /* keep above canvas */
+  background: rgba(255, 255, 255, 0.05); /* debug: faint circle */
+  border-radius: 50%;
+}
