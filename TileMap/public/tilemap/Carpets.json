@@ -1,0 +1,91 @@
+{
+  "columns": 0,
+  "grid": {
+    "height": 1,
+    "orientation": "orthogonal",
+    "width": 1
+  },
+  "margin": 0,
+  "name": "Carpets",
+  "spacing": 0,
+  "tilecount": 12,
+  "tiledversion": "1.11.2",
+  "tileheight": 512,
+  "tilewidth": 256,
+  "type": "tileset",
+  "version": "1.10",
+  "tiles": [
+    {
+      "id": 0,
+      "image": "Carpets/floorCarpet_E.png",
+      "imagewidth": 256,
+      "imageheight": 512
+    },
+    {
+      "id": 1,
+      "image": "Carpets/floorCarpet_N.png",
+      "imagewidth": 256,
+      "imageheight": 512
+    },
+    {
+      "id": 2,
+      "image": "Carpets/floorCarpet_S.png",
+      "imagewidth": 256,
+      "imageheight": 512
+    },
+    {
+      "id": 3,
+      "image": "Carpets/floorCarpet_W.png",
+      "imagewidth": 256,
+      "imageheight": 512
+    },
+    {
+      "id": 4,
+      "image": "Carpets/floorCarpetEnd_E.png",
+      "imagewidth": 256,
+      "imageheight": 512
+    },
+    {
+      "id": 5,
+      "image": "Carpets/floorCarpetEnd_N.png",
+      "imagewidth": 256,
+      "imageheight": 512
+    },
+    {
+      "id": 6,
+      "image": "Carpets/floorCarpetEnd_S.png",
+      "imagewidth": 256,
+      "imageheight": 512
+    },
+    {
+      "id": 7,
+      "image": "Carpets/floorCarpetEnd_W.png",
+      "imagewidth": 256,
+      "imageheight": 512
+    },
+    {
+      "id": 8,
+      "image": "Carpets/floorCarpetSmall_E.png",
+      "imagewidth": 256,
+      "imageheight": 512
+    },
+    {
+      "id": 9,
+      "image": "Carpets/floorCarpetSmall_N.png",
+      "imagewidth": 256,
+      "imageheight": 512
+    },
+    {
+      "id": 10,
+      "image": "Carpets/floorCarpetSmall_S.png",
+      "imagewidth": 256,
+      "imageheight": 512
+    },
+    {
+      "id": 11,
+      "image": "Carpets/floorCarpetSmall_W.png",
+      "imagewidth": 256,
+      "imageheight": 512
+    }
+  ]
+}
